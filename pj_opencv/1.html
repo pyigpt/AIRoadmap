@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>OpenCV 简介</title>
+    <style>
+        :root {
+            --main-color: #3b82f6;
+            --main-color-dark: #2563eb;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">center_focus_strong</div>
+        <h1>OpenCV</h1>
+        <div class="desc">OpenCV 是开源的计算机视觉和图像处理库，广泛应用于图像和视频分析。</div>
+        <a class="btn" href="https://opencv.org/" target="_blank">访问 OpenCV 官网</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>OpenCV 官方文档（英文）：</b><a href="https://docs.opencv.org/4.x/" target="_blank">https://docs.opencv.org/4.x/</a><br>详细API说明、C++/Python代码示例和基础/进阶教程。</li>
+                <li><b>OpenCV 官方 Python 教程：</b><a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" target="_blank">Python 教程入口</a><br>适合初学者，涵盖图像读写、基本操作、绘图、阈值、边缘检测等。</li>
+                <li class="sub-title">API查找与示例技巧</li>
+                <li>善用左侧导航栏和搜索框，快速定位函数和模块。</li>
+                <li>大部分API页面下方有C++/Python切换按钮，便于不同语言用户。</li>
+                <li><b>官方示例项目：</b><a href="https://github.com/opencv/opencv/tree/master/samples" target="_blank">OpenCV Samples</a>（涵盖图像处理、特征提取、视频分析等）</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>OpenCV-Python 中文教程（廖雪峰）：</b><a href="https://www.liaoxuefeng.com/wiki/1252599548343744/1306581182447650" target="_blank">教程入口</a>（零基础友好）</li>
+                <li><b>CSDN OpenCV 专栏：</b><a href="https://blog.csdn.net/column/details/opencv-tutorial.html" target="_blank">专栏入口</a>（实战案例丰富）</li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/opencv-tutorial" target="_blank">OpenCV实战与原理</a>（理论+实战）</li>
+                <li><b>慕课网课程：</b><a href="https://www.imooc.com/search/?words=opencv" target="_blank">OpenCV实战项目课程</a>（系统化视频）</li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1z4411H73v" target="_blank">OpenCV-Python入门教程（小甲鱼）</a></li>
+                <li><a href="https://www.bilibili.com/video/BV1hE411A7mD" target="_blank">OpenCV实战项目合集</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装OpenCV？<a href="https://blog.csdn.net/qq_36387683/article/details/104895793" target="_blank">pip/conda安装教程</a></li>
+                <li>常见报错与解决：<a href="https://blog.csdn.net/qq_36387683/article/details/105001784" target="_blank">ImportError、cv2找不到等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>PyImageSearch：</b><a href="https://pyimagesearch.com/" target="_blank">https://pyimagesearch.com/</a>（极强实战性，适合进阶）</li>
+                <li><b>OpenCV-Python Tutorials（官方GitHub）：</b><a href="https://github.com/opencv/opencv-python" target="_blank">https://github.com/opencv/opencv-python</a></li>
+                <li><b>Real Python OpenCV Guide：</b><a href="https://realpython.com/face-recognition-with-python/" target="_blank">人脸识别实战</a></li>
+                <li><b>Kaggle Notebooks：</b><a href="https://www.kaggle.com/search?q=opencv+notebook" target="_blank">OpenCV实战代码集锦</a></li>
+                <li><b>OpenCV 论坛：</b><a href="https://forum.opencv.org/" target="_blank">官方社区</a>（答疑解惑、经验分享）</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《OpenCV 4计算机视觉项目实战》（机械工业出版社）</li>
+                <li class="book">《OpenCV-Python 计算机视觉编程》</li>
+                <li class="book">《Learning OpenCV 4 Computer Vision with Python》（英文经典）</li>
+                <li class="book">《Python计算机视觉编程》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>OpenCV安装与环境配置（pip/conda、Jupyter等）</li>
+                        <li>图像基本属性、通道分离与合并</li>
+                        <li>图像ROI、掩膜操作</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>图像变换（仿射、透视、旋转、缩放）</li>
+                        <li>直方图均衡化、图像增强</li>
+                        <li>视频流处理、摄像头采集</li>
+                        <li>目标跟踪（KCF、MOSSE等）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>OCR文字识别（Tesseract结合OpenCV）</li>
+                        <li>人脸关键点检测、姿态估计</li>
+                        <li>车道线检测、交通标志识别</li>
+                        <li>与深度学习框架（如TensorFlow/PyTorch）结合做端到端视觉任务</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与Kaggle、天池等平台的视觉竞赛</li>
+                        <li>关注OpenCV官方博客、GitHub动态</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html> 

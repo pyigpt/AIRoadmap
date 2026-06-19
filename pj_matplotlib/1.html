@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Matplotlib / Seaborn 简介</title>
+    <style>
+        :root {
+            --main-color: #6366f1;
+            --main-color-dark: #3730a3;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">bar_chart</div>
+        <h1>Matplotlib / Seaborn</h1>
+        <div class="desc">Matplotlib 是最常用的 Python 绘图库，Seaborn 是基于其上的高级统计可视化库。</div>
+        <a class="btn" href="https://matplotlib.org/" target="_blank">访问 Matplotlib 官网</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>Matplotlib 官方文档：</b><a href="https://matplotlib.org/stable/contents.html" target="_blank">https://matplotlib.org/stable/contents.html</a></li>
+                <li><b>Seaborn 官方文档：</b><a href="https://seaborn.pydata.org/" target="_blank">https://seaborn.pydata.org/</a></li>
+                <li><b>官方入门教程：</b><a href="https://matplotlib.org/stable/tutorials/introductory/pyplot.html" target="_blank">Pyplot 入门</a></li>
+                <li class="sub-title">API查找与示例技巧</li>
+                <li>利用左侧导航和搜索框快速定位plot、figure、axes等常用对象和方法。</li>
+                <li>文档中大量示例代码和图库，适合边学边练。</li>
+                <li><b>官方示例项目：</b><a href="https://matplotlib.org/stable/gallery/index.html" target="_blank">Matplotlib Gallery</a>（丰富的可视化案例）</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>廖雪峰 Matplotlib 教程：</b><a href="https://www.liaoxuefeng.com/wiki/1252599548343744/1306581182447650" target="_blank">教程入口</a>（零基础友好，含Seaborn）</li>
+                <li><b>菜鸟教程 Matplotlib：</b><a href="https://www.runoob.com/matplotlib/matplotlib-tutorial.html" target="_blank">实用教程</a></li>
+                <li><b>慕课网课程：</b><a href="https://www.imooc.com/search/?words=matplotlib" target="_blank">Matplotlib系统课程</a></li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1JE411A7Vs" target="_blank">Matplotlib基础入门</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装Matplotlib？<a href="https://matplotlib.org/stable/users/installing.html" target="_blank">官方安装指南</a></li>
+                <li>常见报错与解决：<a href="https://blog.csdn.net/weixin_44791964/article/details/105857327" target="_blank">ImportError、显示不出图等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>W3Schools Matplotlib Tutorial：</b><a href="https://www.w3schools.com/python/matplotlib_intro.asp" target="_blank">权威英文教程</a></li>
+                <li><b>Real Python Matplotlib Guide：</b><a href="https://realpython.com/python-matplotlib-guide/" target="_blank">实战与进阶</a></li>
+                <li><b>GeeksforGeeks Matplotlib：</b><a href="https://www.geeksforgeeks.org/python-matplotlib-tutorial/" target="_blank">基础+进阶</a></li>
+                <li><b>Kaggle Notebooks：</b><a href="https://www.kaggle.com/search?q=matplotlib+notebook" target="_blank">Matplotlib实战代码集锦</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/matplotlib" target="_blank">Matplotlib常见问题解答</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《利用Python进行数据分析》（第2/3版，Pandas+NumPy+Matplotlib实战）</li>
+                <li class="book">《Python数据可视化编程实战》</li>
+                <li class="book">《Matplotlib for Python Developers》</li>
+                <li class="book">《Python Data Science Handbook》（英文经典）</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>Matplotlib/Seaborn安装与环境配置（pip/conda、Jupyter等）</li>
+                        <li>Figure、Axes、plot、scatter、bar等基本用法</li>
+                        <li>图像保存、显示、子图布局</li>
+                        <li>中文字体设置、样式美化</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>多图层绘制、双坐标轴、动画</li>
+                        <li>Seaborn统计可视化（箱线图、热力图、分布图等）</li>
+                        <li>自定义主题、调色板</li>
+                        <li>与Pandas、NumPy等库协同可视化</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>数据分析报告可视化</li>
+                        <li>金融、科学、工程等领域的专业图表</li>
+                        <li>项目案例：多维数据可视化、动态图表等</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与Kaggle、天池等平台的数据可视化竞赛</li>
+                        <li>关注Matplotlib/Seaborn官方博客、GitHub动态</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html> 

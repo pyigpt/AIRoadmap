@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python基础教程</title>
+    <style>
+        :root {
+            --main-color: #4f8cff;
+            --main-color-dark: #2563c7;
+        }
+        body {
+            background: #f5f6fa;
+            padding: 40px 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 40px 32px 32px 32px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--main-color);
+            margin-bottom: 16px;
+        }
+        .desc {
+            text-align: center;
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 36px;
+        }
+        .cards {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: #f0f4ff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            width: 320px;
+            padding: 32px 20px 24px 20px;
+            text-align: center;
+            transition: box-shadow 0.2s, transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card:hover {
+            box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+            transform: translateY(-4px) scale(1.03);
+        }
+        .card .icon {
+            font-size: 48px;
+            color: var(--main-color);
+            margin-bottom: 12px;
+        }
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        .card-desc {
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 18px;
+        }
+        .card a {
+            display: inline-block;
+            padding: 8px 24px;
+            background: var(--main-color);
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .card a:hover {
+            background: var(--main-color-dark);
+        }
+        @media (max-width: 800px) {
+            .cards { flex-direction: column; gap: 20px; align-items: center; }
+            .card { width: 95%; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        // 随机主色调
+        const palette = [
+            ['#4f8cff', '#2563c7'],
+            ['#e67e22', '#b35406'],
+            ['#00b894', '#00806b'],
+            ['#e84393', '#b0245c'],
+            ['#6c5ce7', '#3d2fa0'],
+            ['#fdcb6e', '#e1a100'],
+            ['#0984e3', '#0652a1'],
+            ['#00bcd4', '#008ba3']
+        ];
+        window.addEventListener('DOMContentLoaded', () => {
+            const idx = Math.floor(Math.random() * palette.length);
+            document.documentElement.style.setProperty('--main-color', palette[idx][0]);
+            document.documentElement.style.setProperty('--main-color-dark', palette[idx][1]);
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="material-icons" style="vertical-align:middle;font-size:1.2em;">school</span> Python基础教程</h1>
+        <div class="desc">零基础到进阶，系统掌握Python编程核心知识。适合初学者和有一定基础的同学自学、查阅。</div>
+        <div class="desc" style="margin-top:48px;font-size:1.18em;color:var(--main-color-dark);font-weight:bold;">额外掌握的内容（工程化与协作能力）</div>
+        <ul style="margin:24px 0 0 24px;font-size:1.05em;color:#444;line-height:2.1;max-width:700px;">
+            <li><b>Git 版本控制：</b>掌握代码托管、分支管理、团队协作与冲突解决。</li>
+            <li><b>Docker 容器化：</b>会用Docker打包和部署AI项目，理解容器原理。</li>
+            <li><b>Linux 基础：</b>熟悉常用命令，能在Linux环境下开发和部署项目。</li>
+            <li><b>Web/API开发：</b>能用Flask/FastAPI等框架将模型封装为API。</li>
+            <li><b>数据库基础：</b>会用MySQL、MongoDB等数据库进行数据存储与操作。</li>
+            <li><b>云平台部署：</b>了解主流云服务，能将项目部署到云服务器。</li>
+            <li><b>团队协作与开源：</b>有多人协作开发或参与开源项目的经验。</li>
+        </ul>
+        <div class="cards">
+            <div class="card">
+                <span class="icon material-icons">menu_book</span>
+                <div class="card-title">Python入门初阶</div>
+                <div class="card-desc">面向零基础，涵盖Python语法、数据类型、流程控制、函数、文件操作等。</div>
+                <a href="python_notebooks.zip" download>下载全部Notebook（zip）</a>
+                <div style="font-size:0.97em;color:#b35406;margin-top:8px;">如未自动下载，请右键另存为</div>
+            </div>
+            <div class="card">
+                <span class="icon material-icons">trending_up</span>
+                <div class="card-title">Python入门进阶</div>
+                <div class="card-desc">进阶内容，包含面向对象、模块与包、异常处理、常用标准库等。</div>
+                <a href="python_notebooks.zip" download>下载全部Notebook（zip）</a>
+                <div style="font-size:0.97em;color:#b35406;margin-top:8px;">如未自动下载，请右键另存为</div>
+            </div>
+            <div class="card">
+                <span class="icon material-icons">storage</span>
+                <div class="card-title">MySQL数据库</div>
+                <div class="card-desc">Python操作MySQL数据库教程与示例。</div>
+                <a href="mysql/">进入MySQL教程</a>
+            </div>
+            <div class="card">
+                <span class="icon material-icons">dns</span>
+                <div class="card-title">MongoDB数据库</div>
+                <div class="card-desc">Python操作MongoDB数据库教程与示例。</div>
+                <a href="mongodb/">进入MongoDB教程</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

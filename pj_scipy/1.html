@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>SciPy / Statsmodels 简介</title>
+    <style>
+        :root {
+            --main-color: #10b981;
+            --main-color-dark: #059669;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">functions</div>
+        <h1>SciPy / Statsmodels</h1>
+        <div class="desc">SciPy 提供科学计算核心算法，Statsmodels 专注统计建模与推断，是数据分析与科学研究的重要工具。</div>
+        <a class="btn" href="https://scipy.org/" target="_blank">SciPy 官网</a>
+        <a class="btn" href="https://www.statsmodels.org/" target="_blank" style="margin-left:10px;">Statsmodels 官网</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>SciPy 官方文档：</b><a href="https://docs.scipy.org/doc/scipy/" target="_blank">https://docs.scipy.org/doc/scipy/</a></li>
+                <li><b>Statsmodels 官方文档：</b><a href="https://www.statsmodels.org/stable/index.html" target="_blank">https://www.statsmodels.org/stable/index.html</a></li>
+                <li><b>SciPy Cookbook：</b><a href="https://scipy-cookbook.readthedocs.io/items/index.html" target="_blank">实用食谱</a></li>
+                <li><b>Statsmodels 官方教程：</b><a href="https://www.statsmodels.org/stable/examples/index.html" target="_blank">官方案例</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>莫烦 SciPy 教程：</b><a href="https://morvanzhou.github.io/tutorials/data-manipulation/np-pd/" target="_blank">SciPy部分</a></li>
+                <li><b>廖雪峰 Python 科学计算：</b><a href="https://www.liaoxuefeng.com/wiki/1016959663602400/1017625381144352" target="_blank">SciPy入门</a></li>
+                <li><b>菜鸟教程 SciPy：</b><a href="https://www.runoob.com/scipy/scipy-tutorial.html" target="_blank">基础教程</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/34879333" target="_blank">SciPy/Statsmodels实用技巧</a></li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1b4411d7uT" target="_blank">SciPy实战讲解</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装SciPy/Statsmodels？<a href="https://docs.scipy.org/doc/scipy/getting_started.html" target="_blank">安装指南</a></li>
+                <li>常见报错与解决：<a href="https://blog.csdn.net/qq_36387683/article/details/104964956" target="_blank">ImportError等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>SciPy 官方英文教程：</b><a href="https://docs.scipy.org/doc/scipy/reference/tutorial/index.html" target="_blank">官方Tutorial</a></li>
+                <li><b>Statsmodels 官方英文教程：</b><a href="https://www.statsmodels.org/stable/examples/notebooks/generated/index.html" target="_blank">Jupyter案例</a></li>
+                <li><b>Real Python SciPy Guide：</b><a href="https://realpython.com/python-scipy-cluster-optimize/" target="_blank">实用教程</a></li>
+                <li><b>GeeksforGeeks SciPy：</b><a href="https://www.geeksforgeeks.org/python-scipy-tutorial/" target="_blank">基础+进阶</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/scipy" target="_blank">SciPy常见问题</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《利用Python进行数据分析》</li>
+                <li class="book">《Python科学计算》</li>
+                <li class="book">《统计学习方法》</li>
+                <li class="book">《Python for Data Analysis》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>SciPy/Statsmodels安装与环境配置（pip/conda等）</li>
+                        <li>SciPy常用模块：linalg、optimize、stats、integrate等</li>
+                        <li>Statsmodels基本用法：线性回归、假设检验</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>高级统计建模：时间序列分析、广义线性模型</li>
+                        <li>优化算法与数值计算</li>
+                        <li>与Pandas、Numpy等库协同分析</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>科学计算项目案例：信号处理、最优化、统计推断</li>
+                        <li>数据分析实战：回归、方差分析、假设检验</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与Kaggle等平台的数据分析竞赛</li>
+                        <li>关注SciPy/Statsmodels官方GitHub、博客动态</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html>

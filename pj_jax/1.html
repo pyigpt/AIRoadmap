@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>JAX 简介</title>
+    <style>
+        :root {
+            --main-color: #7c3aed;  /* 紫色主题，与JAX官方色系一致 */
+            --main-color-dark: #5b21b6;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">speed</div>
+        <h1>JAX</h1>
+        <div class="desc">JAX 是 Google 开发的高性能数值计算库，支持自动微分、GPU/TPU 加速和函数式编程。</div>
+        <a class="btn" href="https://jax.readthedocs.io/" target="_blank">访问 JAX 官方文档</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">核心特性</button>
+            <button class="tab" onclick="showTab(1)">中文教程</button>
+            <button class="tab" onclick="showTab(2)">英文资源</button>
+            <button class="tab" onclick="showTab(3)">生态工具</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>自动微分：</b>通过 <code>grad()</code> 实现高效求导，支持高阶导数</li>
+                <li><b>即时编译：</b>使用 <code>jit()</code> 将 Python 函数编译为高效机器码</li>
+                <li><b>向量化计算：</b><code>vmap()</code> 自动批处理，避免显式循环</li>
+                <li><b>并行计算：</b><code>pmap()</code> 实现多设备并行</li>
+                <li class="sub-title">与 NumPy 的关系</li>
+                <li>兼容 NumPy API（<code>jax.numpy</code>），但支持自动微分和硬件加速</li>
+                <li><b>官方示例：</b><a href="https://jax.readthedocs.io/en/latest/notebooks/quickstart.html" target="_blank">快速入门</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>JAX 中文文档：</b><a href="https://jax-cn.readthedocs.io/" target="_blank">非官方翻译版</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/369824301" target="_blank">JAX 核心概念解析</a></li>
+                <li><b>Bilibili 教程：</b><a href="https://www.bilibili.com/video/BV1eP4y1W7hK" target="_blank">JAX 与 Flax 实战</a></li>
+                <li class="sub-title">常见问题</li>
+                <li>如何安装 JAX？<a href="https://github.com/google/jax#installation" target="_blank">官方指南</a></li>
+                <li>与 PyTorch 的区别：<a href="https://zhuanlan.zhihu.com/p/499860252" target="_blank">对比分析</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>官方文档：</b><a href="https://jax.readthedocs.io/" target="_blank">JAX Documentation</a></li>
+                <li><b>DeepMind JAX 教程：</b><a href="https://github.com/deepmind/educational#jax" target="_blank">实战案例集</a></li>
+                <li><b>JAX 官方 GitHub：</b><a href="https://github.com/google/jax" target="_blank">源码与示例</a></li>
+                <li><b>Colab 教程：</b><a href="https://colab.research.google.com/github/google/jax/blob/main/docs/jax-101/01-jax-basics.ipynb" target="_blank">交互式学习</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book"><b>Flax：</b>Google 官方神经网络库 <a href="https://flax.readthedocs.io/" target="_blank">[文档]</a></li>
+                <li class="book"><b>Equinox：</b>面向对象的 JAX 扩展 <a href="https://docs.kidger.site/equinox/" target="_blank">[文档]</a></li>
+                <li class="book"><b>Optax：</b>梯度优化库 <a href="https://optax.readthedocs.io/" target="_blank">[文档]</a></li>
+                <li class="book"><b>Diffrax：</b>微分方程求解 <a href="https://docs.kidger.site/diffrax/" target="_blank">[文档]</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>安装 JAX（CPU/GPU/TPU 版本）</li>
+                        <li>掌握 <code>jax.numpy</code> 与 NumPy 的差异</li>
+                        <li>学习 <code>grad()</code> 和 <code>jit()</code> 的使用</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>使用 <code>vmap()</code> 和 <code>pmap()</code> 优化计算</li>
+                        <li>结合 Flax 或 Equinox 构建神经网络</li>
+                        <li>学习 Optax 实现优化算法</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>科学计算（如物理仿真）</li>
+                        <li>机器学习模型研发</li>
+                        <li>参与 JAX 生态开源项目</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html>

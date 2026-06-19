@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>MySQL 数据库简介</title>
+    <style>
+        :root {
+            --main-color: #10b981;
+            --main-color-dark: #059669;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">storage</div>
+        <h1>MySQL 数据库</h1>
+        <div class="desc">MySQL 是最流行的开源关系型数据库，广泛应用于Web开发、数据分析和企业级应用。</div>
+        <a class="btn" href="https://dev.mysql.com/doc/" target="_blank">MySQL 官方文档</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>MySQL 官方文档：</b><a href="https://dev.mysql.com/doc/" target="_blank">https://dev.mysql.com/doc/</a></li>
+                <li><b>MySQL 官方教程：</b><a href="https://dev.mysql.com/doc/refman/8.0/en/tutorial.html" target="_blank">官方入门教程</a></li>
+                <li><b>MySQL Python 连接：</b><a href="https://dev.mysql.com/doc/connector-python/en/" target="_blank">Connector/Python</a></li>
+                <li><b>SQL 基础语法：</b><a href="https://www.w3schools.com/sql/" target="_blank">W3Schools SQL</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>菜鸟教程 MySQL：</b><a href="https://www.runoob.com/mysql/mysql-tutorial.html" target="_blank">基础入门</a></li>
+                <li><b>廖雪峰 MySQL 教程：</b><a href="https://www.liaoxuefeng.com/wiki/1177760294764384/1214888550266464" target="_blank">实用教程</a></li>
+                <li><b>极客时间 MySQL 实战：</b><a href="https://time.geekbang.org/column/intro/100015601" target="_blank">专栏课程</a></li>
+                <li><b>慕课网 MySQL：</b><a href="https://www.imooc.com/course/list?c=MySQL" target="_blank">视频教程</a></li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1x4411y7Q2" target="_blank">MySQL 零基础入门</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>MySQL Official Tutorial：</b><a href="https://dev.mysql.com/doc/refman/8.0/en/tutorial.html" target="_blank">官方英文教程</a></li>
+                <li><b>Real Python: MySQL with Python：</b><a href="https://realpython.com/python-mysql/" target="_blank">Python 操作 MySQL</a></li>
+                <li><b>W3Schools SQL Tutorial：</b><a href="https://www.w3schools.com/sql/" target="_blank">SQL 基础</a></li>
+                <li><b>GeeksforGeeks MySQL：</b><a href="https://www.geeksforgeeks.org/mysql-introduction/" target="_blank">MySQL 入门</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/mysql" target="_blank">MySQL 常见问题</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《高性能MySQL》</li>
+                <li class="book">《MySQL必知必会》</li>
+                <li class="book">《MySQL技术内幕》</li>
+                <li class="book">《SQL必知必会》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>MySQL 安装与环境配置</li>
+                        <li>SQL 基础语法（增删改查）</li>
+                        <li>表结构设计与数据类型</li>
+                        <li>Python 连接 MySQL（pymysql、mysql-connector）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>索引、视图、存储过程、触发器</li>
+                        <li>事务与锁机制</li>
+                        <li>性能优化与慢查询分析</li>
+                        <li>数据备份与恢复</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>Python 数据分析与 MySQL 集成</li>
+                        <li>Web 项目数据库设计</li>
+                        <li>大数据量处理与分库分表</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与进阶：</b>
+                    <ul>
+                        <li>参与开源社区、关注 MySQL 官方动态</li>
+                        <li>阅读高质量博客与技术专栏</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'],
+                ['#10b981','#059669'],
+                ['#f59e42','#d97706'],
+                ['#a855f7','#7c3aed'],
+                ['#ef4444','#b91c1c'],
+                ['#f43f5e','#be123c'],
+                ['#6366f1','#3730a3'],
+                ['#14b8a6','#0f766e']
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html> 

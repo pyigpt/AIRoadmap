@@ -1,0 +1,181 @@
+[
+  {
+    "id": "user_001",
+    "name": "用户1",
+    "age": 41,
+    "gender": "女",
+    "email": "用户1@example.com",
+    "registration_date": "2024-11-02",
+    "is_active": true,
+    "purchases": [
+      {
+        "date": "2025-03-03",
+        "amount": 296.96,
+        "product_category": "电子产品"
+      },
+      {
+        "date": "2025-07-04",
+        "amount": 161.16,
+        "product_category": "书籍"
+      },
+      {
+        "date": "2025-05-19",
+        "amount": 104.24,
+        "product_category": "电子产品"
+      },
+      {
+        "date": "2025-01-24",
+        "amount": 677.05,
+        "product_category": "书籍"
+      }
+    ]
+  },
+  {
+    "id": "user_002",
+    "name": "用户2",
+    "age": 25,
+    "gender": "男",
+    "email": "用户2@example.com",
+    "registration_date": "2025-01-09",
+    "is_active": true,
+    "purchases": []
+  },
+  {
+    "id": "user_003",
+    "name": "用户3",
+    "age": 32,
+    "gender": "男",
+    "email": "用户3@example.com",
+    "registration_date": "2025-04-04",
+    "is_active": true,
+    "purchases": [
+      {
+        "date": "2025-05-18",
+        "amount": 204.35,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-04-11",
+        "amount": 577.58,
+        "product_category": "家居"
+      },
+      {
+        "date": "2025-06-07",
+        "amount": 512.12,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-05-17",
+        "amount": 582.41,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-05-23",
+        "amount": 999.6,
+        "product_category": "电子产品"
+      },
+      {
+        "date": "2025-06-14",
+        "amount": 964.46,
+        "product_category": "电子产品"
+      },
+      {
+        "date": "2025-07-10",
+        "amount": 655.96,
+        "product_category": "食品"
+      },
+      {
+        "date": "2025-07-06",
+        "amount": 35.01,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-05-01",
+        "amount": 896.48,
+        "product_category": "书籍"
+      }
+    ]
+  },
+  {
+    "id": "user_004",
+    "name": "用户4",
+    "age": 31,
+    "gender": "男",
+    "email": "用户4@example.com",
+    "registration_date": "2025-04-21",
+    "is_active": true,
+    "purchases": [
+      {
+        "date": "2025-07-11",
+        "amount": 57.19,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-05-03",
+        "amount": 287.99,
+        "product_category": "食品"
+      }
+    ]
+  },
+  {
+    "id": "user_005",
+    "name": "用户5",
+    "age": 44,
+    "gender": "女",
+    "email": "用户5@example.com",
+    "registration_date": "2025-06-17",
+    "is_active": true,
+    "purchases": [
+      {
+        "date": "2025-06-17",
+        "amount": 705.0,
+        "product_category": "食品"
+      },
+      {
+        "date": "2025-07-16",
+        "amount": 149.34,
+        "product_category": "书籍"
+      },
+      {
+        "date": "2025-07-01",
+        "amount": 165.12,
+        "product_category": "食品"
+      },
+      {
+        "date": "2025-06-26",
+        "amount": 804.66,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-06-27",
+        "amount": 777.04,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-06-29",
+        "amount": 166.0,
+        "product_category": "电子产品"
+      },
+      {
+        "date": "2025-06-22",
+        "amount": 976.06,
+        "product_category": "电子产品"
+      },
+      {
+        "date": "2025-07-01",
+        "amount": 708.47,
+        "product_category": "服装"
+      },
+      {
+        "date": "2025-06-23",
+        "amount": 97.85,
+        "product_category": "书籍"
+      },
+      {
+        "date": "2025-07-17",
+        "amount": 247.06,
+        "product_category": "电子产品"
+      }
+    ]
+  }
+]

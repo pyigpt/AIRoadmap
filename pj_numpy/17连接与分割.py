@@ -1,0 +1,20 @@
+import numpy as np
+arr1=np.array((1,2,3))
+arr2=np.array((11,22,33))
+arr12=np.concatenate((arr1,arr2))#连接一个数组
+print(arr12)
+arr3=np.array(((1,2,3),(1,2,3)))
+arr4=np.array(((11,22,33),(55,66,77)))
+arr34=np.concatenate((arr3,arr4),axis=1)
+print(arr34)#两个二维数组连接
+#堆栈连接，一般适用于一维数组
+print(np.stack((arr1,arr2),axis=1))
+print(np.hstack((arr1,arr2)))#行连接堆叠
+print(np.vstack((arr1,arr2)))#列堆叠
+print(np.dstack((arr1,arr2)))#深度堆叠（高堆叠）
+#分割数组
+print(arr12)
+print(np.array_split(arr12,3))#分成三等分
+print(np.array_split(arr12,4))#分成4等份
+print((np.array_split(arr12,3))[0])#获取第一个数组
+print(np.array_split(arr34,2))#分割二维数组

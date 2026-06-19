@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Mamba 简介</title>
+    <style>
+        :root {
+            --main-color: #8b5cf6;
+            --main-color-dark: #7c3aed;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">rocket_launch</div>
+        <h1>Mamba</h1>
+        <div class="desc">Mamba 是基于状态空间模型的新型序列模型，兼顾高性能与长序列处理能力。</div>
+        <a class="btn" href="https://github.com/state-spaces/mamba" target="_blank">访问 Mamba 仓库</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方资源与文档</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">实现库推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>Mamba 官方论文：</b><a href="https://arxiv.org/abs/2312.00752" target="_blank">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a></li>
+                <li><b>官方 GitHub 仓库：</b><a href="https://github.com/state-spaces/mamba" target="_blank">state-spaces/mamba</a></li>
+                <li class="sub-title">核心实现与示例</li>
+                <li>官方C++/CUDA核心实现，支持高效推理与训练</li>
+                <li>Python接口（mamba.py）与预训练模型加载示例</li>
+                <li><b>示例项目：</b><a href="https://github.com/state-spaces/mamba/blob/main/examples/char_level_lm.ipynb" target="_blank">字符级语言模型训练</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>李沐 Mamba 解析：</b><a href="https://www.bilibili.com/video/BV1vM4y1k7QK" target="_blank">论文精读与实现分析</a></li>
+                <li><b>机器之心 Mamba 教程：</b><a href="https://www.jiqizhixin.com/articles/2024-01-05-3" target="_blank">技术解析与实战指南</a></li>
+                <li><b>知乎 Mamba 专栏：</b><a href="https://zhuanlan.zhihu.com/p/670265551" target="_blank">从原理到代码实现</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装Mamba？<a href="https://github.com/state-spaces/mamba#installation" target="_blank">官方安装指南</a></li>
+                <li>训练配置与调优：<a href="https://zhuanlan.zhihu.com/p/672345678" target="_blank">参数设置与性能优化</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>Hugging Face 文档：</b><a href="https://huggingface.co/docs/transformers/main/en/model_doc/mamba" target="_blank">Mamba in Transformers</a></li>
+                <li><b> Towards Data Science 教程：</b><a href="https://towardsdatascience.com/understanding-mamba-the-new-ai-architecture-eclipsing-transformers-415e00c52862" target="_blank">Mamba Architecture Explained</a></li>
+                <li><b>GitHub 技术博客：</b><a href="https://github.blog/2024-01-30-how-mamba-is-revolutionizing-ai-with-state-space-models/" target="_blank">How Mamba is Revolutionizing AI</a></li>
+                <li><b>PyTorch 实现解析：</b><a href="https://pytorch.org/blog/accelerating-mamba-with-pytorch-2.0/" target="_blank">Accelerating Mamba with PyTorch 2.0</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>官方实现：</b>state-spaces/mamba（C++/CUDA核心）</li>
+                <li><b>PyTorch 实现：</b><a href="https://github.com/huggingface/transformers" target="_blank">Hugging Face Transformers</a></li>
+                <li><b>轻量化实现：</b><a href="https://github.com/JohnGiorgi/mamba.py" target="_blank">mamba.py（纯Python）</a></li>
+                <li><b>应用框架：</b><a href="https://github.com/stanford-crfm/mamba-lm" target="_blank">Mamba-LM（语言模型训练框架）</a></li>
+                <li><b>推理优化：</b><a href="https://github.com/facebookresearch/mobile-llm" target="_blank">Mobile Mamba（移动端优化）</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>状态空间模型（SSM）基础理论与数学原理</li>
+                        <li>Mamba核心架构：选择性SSM、门控机制、输入变换</li>
+                        <li>环境配置（CUDA工具链、mamba库安装）</li>
+                        <li>基础API调用与模型加载</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>线性时间复杂度原理与注意力机制对比</li>
+                        <li>自定义模型结构与参数调优</li>
+                        <li>长序列处理（100k+ tokens）实践</li>
+                        <li>与Transformer混合架构设计</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>文本生成、序列分类、语音处理等任务适配</li>
+                        <li>模型压缩与推理加速（量化、剪枝）</li>
+                        <li>大规模预训练与微调实践</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>研究方向：</b>
+                    <ul>
+                        <li>多模态Mamba扩展（图像、视频序列）</li>
+                        <li>分布式训练优化与超大规模模型训练</li>
+                        <li>工业级部署与性能优化</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#06b6d4','#0891b2'], // 青蓝
+                ['#8b5cf6','#7c3aed'], // 紫色
+                ['#ec4899','#db2777'], // 粉色
+                ['#10b981','#059669'], // 绿色
+                ['#f59e42','#d97706'], // 橙色
+                ['#6366f1','#4f46e5'], // 靛蓝
+                ['#f43f5e','#be123c'], // 玫红
+                ['#64748b','#334155'], // 灰蓝
+                ['#0ea5e9','#0284c7'], // 天蓝
+                ['#a855f7','#7e22ce'], // 深紫
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html>

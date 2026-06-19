@@ -1,0 +1,21 @@
+import pandas as pd
+#创建简单序列
+a=[2,6,41,411,231]
+my_data=pd.Series(a)
+print(my_data)
+print(my_data[0])#标签索引输出
+data1=pd.Series(a,index=["a","b","c","d","e"])#创建自己的标签
+print(data1)
+b={#键值对转换序列
+    "stu1":22,
+    "stu2":32,
+    "stu3":55
+}
+print(pd.Series(b))
+print(pd.Series(b,index=["stu1","stu2"]))#只展示前两个
+#从两个Series创建数据帧
+c={
+    "name":[1,2,3,4],
+    "age":[22,33,44,55]
+}
+print(pd.DataFrame(c))

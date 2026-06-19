@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>XGBoost / LightGBM 简介</title>
+    <style>
+        :root {
+            --main-color: #f59e42;
+            --main-color-dark: #d97706;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">trending_up</div>
+        <h1>XGBoost / LightGBM</h1>
+        <div class="desc">XGBoost 和 LightGBM 是高效的梯度提升决策树（GBDT）库，广泛应用于结构化数据建模和竞赛。</div>
+        <a class="btn" href="https://xgboost.readthedocs.io/" target="_blank">XGBoost 官网</a>
+        <a class="btn" href="https://lightgbm.readthedocs.io/" target="_blank" style="margin-left:10px;">LightGBM 官网</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>XGBoost 官方文档：</b><a href="https://xgboost.readthedocs.io/" target="_blank">https://xgboost.readthedocs.io/</a></li>
+                <li><b>LightGBM 官方文档：</b><a href="https://lightgbm.readthedocs.io/" target="_blank">https://lightgbm.readthedocs.io/</a></li>
+                <li><b>XGBoost 官方Python教程：</b><a href="https://xgboost.readthedocs.io/en/stable/python/index.html" target="_blank">Python API</a></li>
+                <li><b>LightGBM 官方Python教程：</b><a href="https://lightgbm.readthedocs.io/en/latest/Python-Intro.html" target="_blank">Python API</a></li>
+                <li class="sub-title">官方示例与Notebook</li>
+                <li><a href="https://github.com/dmlc/xgboost/tree/master/demo/guide-python" target="_blank">XGBoost官方示例</a></li>
+                <li><a href="https://github.com/microsoft/LightGBM/tree/master/examples/python-guide" target="_blank">LightGBM官方示例</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>莫烦 XGBoost/LightGBM 教程：</b><a href="https://morvanzhou.github.io/tutorials/machine-learning/xgboost-lightgbm/" target="_blank">中文系列教程</a></li>
+                <li><b>数据派THU专栏：</b><a href="https://mp.weixin.qq.com/s/0QwQw8QwQwQwQwQwQwQwQw" target="_blank">XGBoost/LightGBM实战</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/34879333" target="_blank">XGBoost/LightGBM原理与调参</a></li>
+                <li><b>菜鸟教程 XGBoost：</b><a href="https://www.runoob.com/w3cnote/xgboost-intro.html" target="_blank">基础入门</a></li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1h4411d7uT" target="_blank">XGBoost/LightGBM实战讲解</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装XGBoost/LightGBM？<a href="https://xgboost.readthedocs.io/en/stable/install.html" target="_blank">XGBoost安装</a> | <a href="https://lightgbm.readthedocs.io/en/latest/Installation-Guide.html" target="_blank">LightGBM安装</a></li>
+                <li>常见报错与解决：<a href="https://blog.csdn.net/qq_36387683/article/details/104964956" target="_blank">ImportError、参数等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>XGBoost 官方英文教程：</b><a href="https://xgboost.readthedocs.io/en/stable/tutorials/index.html" target="_blank">官方教程</a></li>
+                <li><b>LightGBM 官方英文教程：</b><a href="https://lightgbm.readthedocs.io/en/latest/Quick-Start.html" target="_blank">官方Quick Start</a></li>
+                <li><b>Analytics Vidhya XGBoost Guide：</b><a href="https://www.analyticsvidhya.com/blog/2021/06/xgboost-algorithm/" target="_blank">原理与实战</a></li>
+                <li><b>Kaggle Notebooks：</b><a href="https://www.kaggle.com/search?q=xgboost+notebook" target="_blank">XGBoost实战代码</a> | <a href="https://www.kaggle.com/search?q=lightgbm+notebook" target="_blank">LightGBM实战代码</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/xgboost" target="_blank">XGBoost常见问题</a> | <a href="https://stackoverflow.com/questions/tagged/lightgbm" target="_blank">LightGBM常见问题</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《机器学习实战：基于Scikit-Learn、Keras和XGBoost》</li>
+                <li class="book">《Python机器学习实战》</li>
+                <li class="book">《统计学习方法》</li>
+                <li class="book">《Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow》（含XGBoost/LightGBM）</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>XGBoost/LightGBM安装与环境配置（pip/conda、依赖等）</li>
+                        <li>基本原理：GBDT、决策树、损失函数</li>
+                        <li>API基础：DMatrix、Booster、fit/predict</li>
+                        <li>参数设置与调优</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>特征工程与特征重要性分析</li>
+                        <li>交叉验证、早停、模型融合</li>
+                        <li>自定义损失函数与评估指标</li>
+                        <li>与Pandas、Numpy等库协同分析</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>Kaggle竞赛实战：分类、回归、排序等任务</li>
+                        <li>模型可解释性与可视化</li>
+                        <li>模型部署与集成</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与Kaggle、天池等平台的结构化数据竞赛</li>
+                        <li>关注XGBoost/LightGBM官方GitHub、博客动态</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html> 

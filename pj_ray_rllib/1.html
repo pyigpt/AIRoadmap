@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Ray RLlib 简介</title>
+    <style>
+        :root {
+            --main-color: #6366f1;
+            --main-color-dark: #3730a3;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">extension</div>
+        <h1>Ray RLlib</h1>
+        <div class="desc">分布式强化学习框架，支持多种算法实现，可扩展性强，是工业级RL应用的首选解决方案。</div>
+        <a class="btn" href="https://docs.ray.io/en/latest/rllib/index.html" target="_blank">官方文档</a>
+        <a class="btn" href="https://github.com/ray-project/ray" target="_blank" style="margin-left:10px;">GitHub</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>RLlib 官方文档：</b><a href="https://docs.ray.io/en/latest/rllib/index.html" target="_blank">https://docs.ray.io/en/latest/rllib/</a></li>
+                <li><b>RLlib 示例代码：</b><a href="https://github.com/ray-project/ray/tree/master/rllib/examples" target="_blank">GitHub示例库</a></li>
+                <li><b>官方教程：</b><a href="https://docs.ray.io/en/latest/rllib/rllib-training.html" target="_blank">训练自定义RL模型</a></li>
+                <li><b>算法支持列表：</b><a href="https://docs.ray.io/en/latest/rllib/algorithms.html" target="_blank">PPO/DQN/A3C等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>莫烦Python RLlib教程：</b><a href="https://mofanpy.com/tutorials/machine-learning/reinforcement-learning/ray-rllib/" target="_blank">基础入门</a></li>
+                <li><b>B站实战课程：</b><a href="https://www.bilibili.com/video/BV1D54y1X7aX" target="_blank">分布式强化学习实战</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/354700756" target="_blank">RLlib核心原理解析</a></li>
+                <li><b>CSDN教程：</b><a href="https://blog.csdn.net/qq_36645271/article/details/121734345" target="_blank">多智能体训练</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装RLlib？<a href="https://docs.ray.io/en/latest/installation.html" target="_blank">安装指南</a></li>
+                <li>环境兼容性问题：<a href="https://github.com/ray-project/ray/issues/14938" target="_blank">Gym版本冲突解决</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>Ray官方博客：</b><a href="https://medium.com/distributed-computing-with-ray" target="_blank">技术文章与案例</a></li>
+                <li><b>Towards Data Science：</b><a href="https://towardsdatascience.com/scalable-reinforcement-learning-with-rllib-5a91234e0e1d" target="_blank">可扩展RL实现</a></li>
+                <li><b>NeurIPS论文：</b><a href="https://arxiv.org/abs/1712.09381" target="_blank">RLlib设计原理</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/ray+rllib" target="_blank">技术问答</a></li>
+                <li><b>官方YouTube频道：</b><a href="https://www.youtube.com/c/RayProject" target="_blank">视频教程</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《强化学习：原理与Python实现》</li>
+                <li class="book">《深度强化学习实践》</li>
+                <li class="book">《Reinforcement Learning: An Introduction》</li>
+                <li class="book">《Deep Reinforcement Learning Hands-On》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>Ray框架安装与基础API使用</li>
+                        <li>Gym环境集成与自定义环境开发</li>
+                        <li>单机版RL算法训练（PPO/DQN）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>分布式训练配置（参数服务器架构）</li>
+                        <li>自定义模型与策略网络</li>
+                        <li>多智能体强化学习(MARL)</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>工业级应用案例：游戏AI/机器人控制</li>
+                        <li>超参数调优与模型部署</li>
+                        <li>与其他框架集成（PyTorch/TensorFlow）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与OpenAI竞赛等RL挑战</li>
+                        <li>贡献RLlib开源项目</li>
+                        <li>关注ICML/NeurIPS最新研究成果</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#6366f1','#3730a3'], // 靛
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html>

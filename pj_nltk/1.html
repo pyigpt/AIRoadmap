@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>NLTK / SpaCy 简介</title>
+    <style>
+        :root {
+            --main-color: #a855f7;
+            --main-color-dark: #7c3aed;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">language</div>
+        <h1>NLTK / SpaCy</h1>
+        <div class="desc">NLTK 和 SpaCy 是自然语言处理（NLP）领域的主流Python库，适合文本分析、分词、词性标注等任务。</div>
+        <a class="btn" href="https://www.nltk.org/" target="_blank">NLTK 官网</a>
+        <a class="btn" href="https://spacy.io/" target="_blank" style="margin-left:10px;">SpaCy 官网</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>NLTK 官方文档：</b><a href="https://www.nltk.org/" target="_blank">https://www.nltk.org/</a></li>
+                <li><b>SpaCy 官方文档：</b><a href="https://spacy.io/usage" target="_blank">https://spacy.io/usage</a></li>
+                <li><b>NLTK 官方教程：</b><a href="https://www.nltk.org/book/" target="_blank">NLTK Book</a></li>
+                <li><b>SpaCy 官方教程：</b><a href="https://spacy.io/usage/examples" target="_blank">官方Examples</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>莫烦 NLTK/SpaCy 教程：</b><a href="https://morvanzhou.github.io/tutorials/data-manipulation/np-pd/" target="_blank">NLP部分</a></li>
+                <li><b>廖雪峰 Python 自然语言处理：</b><a href="https://www.liaoxuefeng.com/wiki/1016959663602400/1017625381144352" target="_blank">NLP入门</a></li>
+                <li><b>菜鸟教程 NLTK：</b><a href="https://www.runoob.com/nltk/nltk-tutorial.html" target="_blank">基础教程</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/34879333" target="_blank">NLP实用技巧</a></li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1b4411d7uT" target="_blank">NLTK/SpaCy实战讲解</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装NLTK/SpaCy？<a href="https://www.nltk.org/install.html" target="_blank">NLTK安装</a> | <a href="https://spacy.io/usage#quickstart" target="_blank">SpaCy安装</a></li>
+                <li>常见报错与解决：<a href="https://blog.csdn.net/qq_36387683/article/details/104964956" target="_blank">ImportError等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>NLTK 官方英文教程：</b><a href="https://www.nltk.org/book/" target="_blank">NLTK Book</a></li>
+                <li><b>SpaCy 官方英文教程：</b><a href="https://spacy.io/usage/examples" target="_blank">官方Examples</a></li>
+                <li><b>Real Python NLP Guide：</b><a href="https://realpython.com/nltk-nlp-python/" target="_blank">实用教程</a></li>
+                <li><b>GeeksforGeeks NLTK：</b><a href="https://www.geeksforgeeks.org/python-nltk/" target="_blank">基础+进阶</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/nltk" target="_blank">NLTK常见问题</a> | <a href="https://stackoverflow.com/questions/tagged/spacy" target="_blank">SpaCy常见问题</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《Python自然语言处理》</li>
+                <li class="book">《NLTK权威指南》</li>
+                <li class="book">《Python文本处理与分析》</li>
+                <li class="book">《Speech and Language Processing》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>NLTK/SpaCy安装与环境配置（pip/conda等）</li>
+                        <li>文本分词、词性标注、命名实体识别</li>
+                        <li>常用NLP任务：文本清洗、词频统计</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>依存句法分析、文本向量化</li>
+                        <li>自定义分词与扩展词典</li>
+                        <li>与Pandas、Numpy等库协同分析</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>文本分类、情感分析、关键词提取等项目案例</li>
+                        <li>模型训练与调优</li>
+                        <li>与深度学习框架结合（如PyTorch、TensorFlow）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与Kaggle、天池等平台的NLP竞赛</li>
+                        <li>关注NLTK/SpaCy官方GitHub、博客动态</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html> 

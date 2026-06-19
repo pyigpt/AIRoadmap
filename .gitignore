@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Large Model Files (too large for git, use Git LFS)
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+*.hdf5
+
+# Pickle Files
+*.pkl
+*.pickle
+
+# Logs
+logs/
+*.log
+
+# Environment Variables
+.env
+.env.local
+
+# NLP Data (large files, download separately)
+pj_scikit_learn/nltk_data/
+pj_nltk/nltk_data/
+
+# Dataset Files (too large for git)
+pj_pytorch/data/
+pj_pytorch/checkpoint_dir/
+pj_pytorch/logs/
+pj_pytorch/results/
+pj_pytorch/*.pt
+
+# Large Dataset Files (keep small CSV/JSON, ignore large ones)
+# Uncomment below if you have large data files
+# data/large_dataset/
+# *.csv
+# *.json

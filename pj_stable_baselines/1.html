@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Stable Baselines 简介</title>
+    <style>
+        :root {
+            --main-color: #f59e42;
+            --main-color-dark: #d97706;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">gamepad</div>
+        <h1>Stable Baselines</h1>
+        <div class="desc">基于TensorFlow/PyTorch的强化学习实现库，提供高质量算法实现，适合快速原型开发和科研实验。</div>
+        <a class="btn" href="https://stable-baselines3.readthedocs.io/" target="_blank">官方文档</a>
+        <a class="btn" href="https://github.com/DLR-RM/stable-baselines3" target="_blank" style="margin-left:10px;">GitHub</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>Stable Baselines3 文档：</b><a href="https://stable-baselines3.readthedocs.io/" target="_blank">https://stable-baselines3.readthedocs.io/</a></li>
+                <li><b>官方示例代码：</b><a href="https://github.com/DLR-RM/stable-baselines3/tree/master/docs/guide/examples" target="_blank">GitHub示例库</a></li>
+                <li><b>RL Baselines3 Zoo：</b><a href="https://github.com/DLR-RM/rl-baselines3-zoo" target="_blank">预训练模型库</a></li>
+                <li><b>算法对比表：</b><a href="https://stable-baselines3.readthedocs.io/en/master/guide/algos.html" target="_blank">PPO/A2C/SAC等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>莫烦Python教程：</b><a href="https://mofanpy.com/tutorials/machine-learning/reinforcement-learning/stable-baseline3/" target="_blank">基础入门</a></li>
+                <li><b>B站实战课程：</b><a href="https://www.bilibili.com/video/BV1H44y1t75x" target="_blank">从零实现强化学习</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/406572428" target="_blank">Stable Baselines3详解</a></li>
+                <li><b>CSDN教程：</b><a href="https://blog.csdn.net/weixin_42301220/article/details/123336520" target="_blank">自定义环境集成</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何选择算法？<a href="https://stable-baselines3.readthedocs.io/en/master/guide/algos.html#which-algorithm-to-choose" target="_blank">算法选择指南</a></li>
+                <li>GPU加速配置：<a href="https://stable-baselines3.readthedocs.io/en/master/guide/tensorboard.html" target="_blank">TensorBoard集成</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>官方博客：</b><a href="https://araffin.github.io/" target="_blank">核心开发者技术文章</a></li>
+                <li><b>Towards Data Science：</b><a href="https://towardsdatascience.com/getting-started-with-stable-baselines3-f9b4c1a6dc2a" target="_blank">入门指南</a></li>
+                <li><b>论文：</b><a href="https://jmlr.org/papers/v22/20-1364.html" target="_blank">Stable Baselines3技术报告</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/stable-baselines" target="_blank">技术问答</a></li>
+                <li><b>Medium专栏：</b><a href="https://medium.com/@araffin" target="_blank">开发者经验分享</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《强化学习：原理与Python实现》</li>
+                <li class="book">《深度强化学习实践》</li>
+                <li class="book">《Reinforcement Learning: An Introduction》</li>
+                <li class="book">《Deep Reinforcement Learning Hands-On》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>安装与环境配置（PyTorch/TensorFlow）</li>
+                        <li>Gym环境集成与基本API使用</li>
+                        <li>标准算法调用（PPO/DQN/SAC）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>自定义策略网络架构</li>
+                        <li>回调函数与训练过程监控</li>
+                        <li>超参数调优技巧</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>复杂环境适配（机器人控制/游戏AI）</li>
+                        <li>模型保存与部署</li>
+                        <li>与其他库集成（OpenCV/PyBullet）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与科研：</b>
+                    <ul>
+                        <li>复现论文实验结果</li>
+                        <li>参与RL竞赛（如AI Dungeon）</li>
+                        <li>贡献代码或文档</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#f59e42','#d97706'], // 橙
+                ['#10b981','#059669'], // 绿
+                ['#6366f1','#3730a3'], // 靛
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Scikit-learn 简介</title>
+    <style>
+        :root {
+            --main-color: #3b82f6;
+            --main-color-dark: #2563eb;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">psychology</div>
+        <h1>Scikit-learn</h1>
+        <div class="desc">Scikit-learn 是经典的机器学习库，包含丰富的算法和数据预处理工具。</div>
+        <a class="btn" href="https://scikit-learn.org/" target="_blank">访问 Scikit-learn 官网</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方文档与教程</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">书籍推荐</button>
+            <button class="tab" onclick="showTab(4)">学习路线</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>Scikit-learn 官方文档：</b><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank">https://scikit-learn.org/stable/user_guide.html</a></li>
+                <li><b>官方教程：</b><a href="https://scikit-learn.org/stable/tutorial/index.html" target="_blank">Tutorials</a></li>
+                <li class="sub-title">API查找与示例技巧</li>
+                <li>利用左侧导航和搜索框快速定位分类、回归、聚类等常用算法。</li>
+                <li>文档中大量示例代码和案例，适合边学边练。</li>
+                <li><b>官方示例项目：</b><a href="https://scikit-learn.org/stable/auto_examples/index.html" target="_blank">Examples Gallery</a>（丰富的机器学习案例）</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>廖雪峰 机器学习教程：</b><a href="https://www.liaoxuefeng.com/wiki/1252599548343744/1306581182447650" target="_blank">教程入口</a>（含Scikit-learn）</li>
+                <li><b>菜鸟教程 Scikit-learn：</b><a href="https://www.runoob.com/scikit_learn/scikit_learn-tutorial.html" target="_blank">实用教程</a></li>
+                <li><b>慕课网课程：</b><a href="https://www.imooc.com/search/?words=scikit-learn" target="_blank">Scikit-learn系统课程</a></li>
+                <li class="sub-title">Bilibili 视频教程</li>
+                <li><a href="https://www.bilibili.com/video/BV1JE411A7Vs" target="_blank">Scikit-learn基础入门</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>如何安装Scikit-learn？<a href="https://scikit-learn.org/stable/install.html" target="_blank">官方安装指南</a></li>
+                <li>常见报错与解决：<a href="https://blog.csdn.net/weixin_44791964/article/details/105857327" target="_blank">ImportError、版本冲突等</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>W3Schools Scikit-learn Tutorial：</b><a href="https://www.w3schools.com/python/scikit_learn_intro.asp" target="_blank">权威英文教程</a></li>
+                <li><b>Real Python Scikit-learn Guide：</b><a href="https://realpython.com/python-data-science-machine-learning/" target="_blank">实战与进阶</a></li>
+                <li><b>GeeksforGeeks Scikit-learn：</b><a href="https://www.geeksforgeeks.org/scikit-learn-machine-learning-library-in-python/" target="_blank">基础+进阶</a></li>
+                <li><b>Kaggle Notebooks：</b><a href="https://www.kaggle.com/search?q=scikit-learn+notebook" target="_blank">Scikit-learn实战代码集锦</a></li>
+                <li><b>Stack Overflow：</b><a href="https://stackoverflow.com/questions/tagged/scikit-learn" target="_blank">Scikit-learn常见问题解答</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li class="book">《Python机器学习》（周志华/西瓜书）</li>
+                <li class="book">《Python机器学习实战》</li>
+                <li class="book">《Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow》（英文经典）</li>
+                <li class="book">《Python数据科学手册》</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>基础阶段：</b>
+                    <ul>
+                        <li>Scikit-learn安装与环境配置（pip/conda、Jupyter等）</li>
+                        <li>数据集加载、数据预处理（标准化、归一化、缺失值处理）</li>
+                        <li>特征选择、特征工程</li>
+                        <li>分类、回归、聚类等基础算法</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶阶段：</b>
+                    <ul>
+                        <li>模型评估与调参（交叉验证、网格搜索）</li>
+                        <li>集成学习（Bagging、Boosting、随机森林等）</li>
+                        <li>管道（Pipeline）与自动化流程</li>
+                        <li>与Pandas、NumPy等库协同分析</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>实战阶段：</b>
+                    <ul>
+                        <li>项目案例：分类、回归、聚类、降维等完整流程</li>
+                        <li>模型部署与可视化</li>
+                        <li>与深度学习框架结合（如Keras、PyTorch）</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>社区与竞赛：</b>
+                    <ul>
+                        <li>参与Kaggle、天池等平台的机器学习竞赛</li>
+                        <li>关注Scikit-learn官方博客、GitHub动态</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 随机主色调生成
+        (function(){
+            var colorList = [
+                ['#3b82f6','#2563eb'], // 蓝
+                ['#10b981','#059669'], // 绿
+                ['#f59e42','#d97706'], // 橙
+                ['#a855f7','#7c3aed'], // 紫
+                ['#ef4444','#b91c1c'], // 红
+                ['#f43f5e','#be123c'], // 粉
+                ['#6366f1','#3730a3'], // 靛
+                ['#14b8a6','#0f766e']  // 青
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html> 

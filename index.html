@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI项目作品集</title>
+    <style>
+        /* 全局基础样式统一 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            padding: 40px 20px;
+        }
+
+        /* 左右容器外层统一 */
+        .flex-row {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 响应式适配 - 小屏幕堆叠 */
+        @media (max-width: 900px) {
+            .flex-row {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+
+        /* 左右卡片容器统一样式 */
+        .container {
+            flex: 1;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+            min-width: 340px;
+        }
+
+        /* 标题样式统一 */
+        h1,
+        h2 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 32px;
+        }
+
+        /* 左侧项目列表布局 */
+        .projects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        /* 右侧库列表布局（改为flex与左侧统一） */
+        .libs-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        /* 卡片统一样式 - 核心对齐点 */
+        .project {
+            width: 180px;
+            background: #f0f4ff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            padding: 24px 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 卡片hover动效统一 */
+        .project:hover {
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        /* 图标样式统一 */
+        .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        /* 标题样式统一 */
+        .project-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 描述文字样式统一 */
+        .desc {
+            font-size: 0.97em;
+            color: #555;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 右侧标题超链接样式 */
+        .project-title a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+
+        .project-title a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <!-- 图标库 -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div style="text-align: center; margin-bottom: 30px;">
+        <a href="./learning-roadmap.html"
+           style="display: inline-block; padding: 15px 30px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 30px; font-size: 1.1em; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); transition: transform 0.3s;">
+             查看 AI 学习路线图 & 项目指南
+        </a>
+    </div>
+
+    <div class="flex-row">
+    <!-- Python 16大AI常用库 -->
+    <div class="container" style="max-width: 1200px;">
+        <h1>Python AI常用库学习指南</h1>
+        <div class="libs-grid">
+            <a class="project" href="./pj_numpy/">
+                <span class="icon material-icons">functions</span>
+                <div class="project-title">NumPy</div>
+                <div class="desc">数值计算和多维数组处理的基础库</div>
+            </a>
+            <a class="project" href="./pj_pandas/">
+                <span class="icon material-icons">table_chart</span>
+                <div class="project-title">Pandas</div>
+                <div class="desc">强大的数据分析和表格数据处理工具</div>
+            </a>
+            <a class="project" href="./pj_matplotlib/">
+                <span class="icon material-icons">bar_chart</span>
+                <div class="project-title">Matplotlib / Seaborn</div>
+                <div class="desc">最常用的绘图库和高级统计可视化库</div>
+            </a>
+
+            <!-- 机器学习 -->
+            <a class="project" href="./pj_scikit_learn/">
+                <span class="icon material-icons">psychology</span>
+                <div class="project-title">Scikit-learn</div>
+                <div class="desc">经典机器学习库，算法丰富</div>
+            </a>
+            <a class="project" href="./pj_xgboost/">
+                <span class="icon material-icons">bolt</span>
+                <div class="project-title">XGBoost / LightGBM</div>
+                <div class="desc">高效集成学习库，Kaggle常用</div>
+            </a>
+            <a class="project" href="./pj_scipy/">
+                <span class="icon material-icons">science</span>
+                <div class="project-title">SciPy / Statsmodels</div>
+                <div class="desc">科学计算与统计分析库</div>
+            </a>
+
+            <!-- 深度学习 -->
+            <a class="project" href="./pj_pytorch/">
+                <span class="icon material-icons">memory</span>
+                <div class="project-title">PyTorch</div>
+                <div class="desc">主流深度学习框架，易于上手</div>
+            </a>
+            <a class="project" href="./pj_tensorflow/">
+                <span class="icon material-icons">developer_board</span>
+                <div class="project-title">TensorFlow</div>
+                <div class="desc">工业级深度学习框架</div>
+            </a>
+            <a class="project" href="./pj_jax/">
+                <span class="icon material-icons">speed</span>
+                <div class="project-title">JAX</div>
+                <div class="desc">GPU/TPU加速的数值计算库</div>
+            </a>
+            <a class="project" href="./pj_mamba/">
+                <span class="icon material-icons">fork_right</span>
+                <div class="project-title">Mamba</div>
+                <div class="desc">下一代高效NLP架构</div>
+            </a>
+            <a class="project" href="./pj_vllm/">
+                <span class="icon material-icons">rocket_launch</span>
+                <div class="project-title">vLLM</div>
+                <div class="desc">生产级大模型推理</div>
+            </a>
+
+            <!-- 强化学习 -->
+            <a class="project" href="./pj_stable_baselines/">
+                <span class="icon material-icons">gamepad</span>
+                <div class="project-title">Stable Baselines</div>
+                <div class="desc">基于TensorFlow/PyTorch的RL实现</div>
+            </a>
+            <a class="project" href="./pj_ray_rllib/">
+                <span class="icon material-icons">extension</span>
+                <div class="project-title">Ray RLlib</div>
+                <div class="desc">分布式强化学习框架</div>
+            </a>
+
+            <!-- 其他领域 -->
+            <a class="project" href="./pj_opencv/">
+                <span class="icon material-icons">center_focus_strong</span>
+                <div class="project-title">OpenCV</div>
+                <div class="desc">计算机视觉库，图像视频处理</div>
+            </a>
+            <a class="project" href="./pj_nltk/">
+                <span class="icon material-icons">language</span>
+                <div class="project-title">NLTK / SpaCy</div>
+                <div class="desc">自然语言处理库，支持NLP任务</div>
+            </a>
+            <a class="project" href="./python/">
+                <span class="icon material-icons">school</span>
+                <div class="project-title">Python基础教程</div>
+                <div class="desc">零基础到进阶的Python学习手册</div>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

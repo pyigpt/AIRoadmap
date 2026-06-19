@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>vLLM 简介</title>
+    <style>
+        :root {
+            --main-color: #06b6d4;
+            --main-color-dark: #0891b2;
+        }
+        body { background: #f5f6fa; font-family: 'Segoe UI', Arial, sans-serif; }
+        .card {
+            max-width: 420px;
+            margin: 60px auto 24px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        .icon { font-size: 60px; color: var(--main-color); margin-bottom: 18px; }
+        h1 { margin-bottom: 12px; color: #222; }
+        .desc { font-size: 1.08em; color: #333; font-weight: bold; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--main-color-dark); }
+        .tab-card {
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+            padding: 0 0 28px 0;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e3e7ef;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            background: #f5f6fa;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0 12px 0;
+            cursor: pointer;
+            font-size: 1.08em;
+            color: var(--main-color-dark);
+            font-weight: 500;
+            background: #f5f6fa;
+            border: none;
+            outline: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tab.active {
+            background: #fff;
+            color: #222;
+            border-bottom: 2px solid var(--main-color);
+        }
+        .tab-content {
+            display: none;
+            padding: 38px 38px 0 38px;
+            min-height: 160px;
+        }
+        .tab-content.active { display: block; }
+        .tab-content ul, .tab-content ol {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        .tab-content li {
+            margin-bottom: 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        .tab-content a { color: var(--main-color); text-decoration: none; }
+        .tab-content a:hover { text-decoration: underline; }
+        .tab-content .book { color: #222; font-weight: 500; }
+        .tab-content .route-step { margin-bottom: 6px; }
+        .tab-content .faq { color: var(--main-color); font-weight: 500; margin-top: 10px; }
+        .tab-content .sub-title { color: var(--main-color-dark); font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon material-icons">speed</div>
+        <h1>vLLM</h1>
+        <div class="desc">vLLM 是高性能大语言模型推理框架，支持PagedAttention与高吞吐量部署。</div>
+        <a class="btn" href="https://github.com/vllm-project/vllm" target="_blank">访问 vLLM 仓库</a>
+    </div>
+    <div class="tab-card">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(0)">官方资源与文档</button>
+            <button class="tab" onclick="showTab(1)">中文优质教程</button>
+            <button class="tab" onclick="showTab(2)">英文权威教程</button>
+            <button class="tab" onclick="showTab(3)">核心特性</button>
+            <button class="tab" onclick="showTab(4)">使用指南</button>
+        </div>
+        <div class="tab-content active">
+            <ul>
+                <li><b>vLLM 官方文档：</b><a href="https://docs.vllm.ai/" target="_blank">vLLM Documentation</a></li>
+                <li><b>官方 GitHub 仓库：</b><a href="https://github.com/vllm-project/vllm" target="_blank">vllm-project/vllm</a></li>
+                <li class="sub-title">核心技术与论文</li>
+                <li>PagedAttention论文：<a href="https://arxiv.org/abs/2309.06180" target="_blank">Efficient Memory Management for Large Language Model Serving with PagedAttention</a></li>
+                <li>支持的模型列表与部署示例</li>
+                <li><b>快速开始：</b><a href="https://docs.vllm.ai/en/latest/getting_started/quickstart.html" target="_blank">vLLM 快速上手</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>阿里云 vLLM 部署指南：</b><a href="https://help.aliyun.com/document_detail/2512446.html" target="_blank">大模型推理加速工具 vLLM 实践</a></li>
+                <li><b>腾讯云 AI 实验室：</b><a href="https://cloud.tencent.com/developer/article/2307626" target="_blank">vLLM：高性能LLM推理库详解</a></li>
+                <li><b>知乎专栏：</b><a href="https://zhuanlan.zhihu.com/p/650266787" target="_blank">vLLM原理与实战教程</a></li>
+                <li class="sub-title">常见问题FAQ</li>
+                <li>多卡部署配置与负载均衡</li>
+                <li>与FastAPI、LangChain的集成方法</li>
+                <li>量化模型（GPTQ、AWQ）加载教程</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>Hugging Face 教程：</b><a href="https://huggingface.co/docs/transformers/main/en/ecosystem/vllm" target="_blank">Using vLLM with Transformers</a></li>
+                <li><b>Real Python 指南：</b><a href="https://realpython.com/vllm-guide/" target="_blank">A Comprehensive Guide to vLLM</a></li>
+                <li><b>GitHub 技术博客：</b><a href="https://vllm.ai/blog/2023/09/01/vllm-launch.html" target="_blank">vLLM: Easy, Fast, and Cheap LLM Serving</a></li>
+                <li><b>性能基准测试：</b><a href="https://docs.vllm.ai/en/latest/benchmarking/throughput.html" target="_blank">vLLM 吞吐量对比</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ul>
+                <li><b>PagedAttention：</b>高效内存管理，解决上下文长度限制与碎片化问题</li>
+                <li><b>高吞吐量：</b>比传统方法提升10-100倍推理吞吐量</li>
+                <li><b>多模型支持：</b>兼容GPT-2、LLaMA、GPT-NeoX、OPT等主流模型</li>
+                <li><b>量化支持：</b>INT4/INT8量化推理，降低显存占用</li>
+                <li><b>灵活部署：</b>支持OpenAI兼容API、TensorRT加速、分布式推理</li>
+                <li><b>流式输出：</b>实时生成响应，支持SSE（Server-Sent Events）</li>
+                <li><b>持续批处理：</b>动态调度请求，优化GPU利用率</li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <ol>
+                <li class="route-step"><b>安装与环境配置：</b>
+                    <ul>
+                        <li>基础安装：<code>pip install vllm</code></li>
+                        <li>可选依赖：CUDA 11.7+、TensorRT、FlashAttention</li>
+                        <li>验证安装：<code>python -c "from vllm import LLM; print(LLM.__name__)"</code></li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>基础使用：</b>
+                    <ul>
+                        <li>命令行启动：<code>python -m vllm.entrypoints.api_server --model meta-llama/Llama-2-7b-chat-hf</code></li>
+                        <li>Python API调用：使用LLM和SamplingParams类</li>
+                        <li>OpenAI兼容接口：支持completions和chat completions</li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>进阶配置：</b>
+                    <ul>
+                        <li>多GPU部署与负载均衡</li>
+                        <li>量化模型加载（--quantization int4/int8）</li>
+                        <li>最大批处理大小与并发控制</li>
+                        <li>与LangChain集成：<code>from vllm.langchain import VLLM</code></li>
+                    </ul>
+                </li>
+                <li class="route-step"><b>生产部署：</b>
+                    <ul>
+                        <li>Kubernetes部署配置</li>
+                        <li>监控与日志收集</li>
+                        <li>自动扩缩容与高可用设计</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        function showTab(idx) {
+            var tabs = document.querySelectorAll('.tab');
+            var contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((t,i)=>{
+                if(i===idx){ t.classList.add('active'); } else { t.classList.remove('active'); }
+            });
+            contents.forEach((c,i)=>{
+                if(i===idx){ c.classList.add('active'); } else { c.classList.remove('active'); }
+            });
+        }
+        // 扩展随机颜色列表，增加更多选择
+        (function(){
+            var colorList = [
+                ['#06b6d4','#0891b2'], // 青蓝
+                ['#8b5cf6','#7c3aed'], // 紫色
+                ['#ec4899','#db2777'], // 粉色
+                ['#10b981','#059669'], // 绿色
+                ['#f59e42','#d97706'], // 橙色
+                ['#6366f1','#4f46e5'], // 靛蓝
+                ['#f43f5e','#be123c'], // 玫红
+                ['#64748b','#334155'], // 灰蓝
+                ['#0ea5e9','#0284c7'], // 天蓝
+                ['#a855f7','#7e22ce'], // 深紫
+            ];
+            var idx = Math.floor(Math.random()*colorList.length);
+            var root = document.documentElement;
+            root.style.setProperty('--main-color', colorList[idx][0]);
+            root.style.setProperty('--main-color-dark', colorList[idx][1]);
+        })();
+    </script>
+</body>
+</html>
